@@ -1,6 +1,8 @@
 from src.comparaison import comparer_methodes
 from src.exportation import exporter_csv
 from src.visualisation import afficher_graphique, afficher_convergence
+from src.bassin_convergence import etudier_bassin
+from src.visualisation import afficher_bassin_convergence
 
 from src.fonctions import (f1,g1_1,g1_2,g1_3,f2,g2_1,g2_2,g2_3,f3,g3_1,g3_2,g3_3,)
 
@@ -29,7 +31,11 @@ cas = [
     ("f2_g2_3", f2, g2_3, 0.5),
     ("f3_g3_3", f3, g3_3, 0.5),
 ]
-
+valeurs_initiales = {
+    "f1": [0, 0.2, 0.5, 1, 2, 5],
+    "f2": [-2, -1, 0, 0.2, 0.5, 1, 2, 5],
+    "f3": [-2, -1, 0, 0.2, 0.5, 1, 2, 5],
+}
 tous_resultats_csv = {}
 for nom, fonction, g, x0 in cas:
 
@@ -62,3 +68,15 @@ for nom, fonction, g, x0 in cas:
     if historiques:
         afficher_convergence(historiques, solutions_reference[nom], nom)
 exporter_csv(tous_resultats_csv)
+
+for nom, fonction, g, x0 in cas:
+
+    nom_fonction = nom.split("_")[0]
+
+    print(f"\nEtude du bassin de convergence : {nom}")
+
+    resultats_bassin = etudier_bassin(
+        g, valeurs_initiales[nom_fonction], solutions_reference[nom]
+    )
+
+    afficher_bassin_convergence(resultats_bassin, nom)
