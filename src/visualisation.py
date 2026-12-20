@@ -67,44 +67,70 @@ def afficher_bassin_convergence(resultats, nom_fonction):
 
     methodes = ["Point fixe", "Aitken", "Steffensen"]
 
-    marqueurs = {"Convergence": "o", "Non-convergence": "s", "Echec": "x"}
+    categories = {
+        ("Convergence", True): "o",
+        ("Convergence", False): "D",
+        ("Non-convergence", True): "s",
+        ("Non-convergence", False): "^",
+    }
 
-    plt.figure(figsize=(10, 6))
+    fig, ax = plt.subplots(figsize=(11, 7))
+
+    echecs = []
 
     for methode in methodes:
-        for statut, marqueur in marqueurs.items():
-
+        for (statut, precision), marqueur in categories.items():
             valeurs_x0 = []
             iterations = []
 
             for resultat in resultats:
-                if resultat["methode"] == methode and resultat["statut"] == statut:
+                if resultat["methode"] != methode:
+                    continue
+
+                if (
+                    resultat["statut"] == statut
+                    and resultat["precision_atteinte"] == precision
+                ):
                     valeurs_x0.append(resultat["x0"])
-
-                    # Pour les échecs, on utilise max_iter
-                    # comme position visuelle.
-                    nombre_iterations = resultat["iterations"]
-
-                    if nombre_iterations is None:
-                        nombre_iterations = 100
-
-                    iterations.append(nombre_iterations)
+                    iterations.append(resultat["iterations"])
 
             if valeurs_x0:
                 points = sorted(zip(valeurs_x0, iterations))
                 x, y = zip(*points)
 
-                plt.scatter(x, y, marker=marqueur, label=f"{methode} - {statut}")
+                ax.scatter(
+                    x,
+                    y,
+                    marker=marqueur,
+                    s=65,
+                    label=f"{methode} - {statut} - précision {precision}",
+                )
 
-    plt.title(f"Influence de x0 sur la convergence - {nom_fonction}")
-    plt.xlabel("Valeur initiale x0")
-    plt.ylabel("Nombre d'iterations")
-    plt.legend()
-    plt.grid(True, linestyle="--", alpha=0.5)
+    for resultat in resultats:
+        if resultat["statut"] == "Echec":
+            echecs.append(f"{resultat['methode']} : x0={resultat['x0']}")
 
-    plt.tight_layout()
+    ax.set_title(f"Influence de x0 sur la convergence - {nom_fonction}")
+    ax.set_xlabel("Valeur initiale x0")
+    ax.set_ylabel("Nombre réel d'itérations")
 
-    plt.savefig(f"results/graphs/bassin_convergence_{nom_fonction}.png", dpi=300)
+    ax.yaxis.set_major_locator(plt.MaxNLocator(integer=True))
+
+    ax.grid(True, linestyle="--", alpha=0.5)
+    ax.legend(loc="best")
+
+    if echecs:
+        texte_echecs = "Échecs : " + " | ".join(echecs)
+        fig.text(
+            0.08, 0.02, texte_echecs, ha="left", va="bottom", fontsize=8, wrap=True
+        )
+
+    fig.subplots_adjust(bottom=0.25)
+    fig.savefig(
+        f"results/graphs/bassin_convergence_{nom_fonction}.png",
+        dpi=300,
+        bbox_inches="tight",
+    )
 
     plt.show()
-    plt.close()
+    plt.close(fig)
