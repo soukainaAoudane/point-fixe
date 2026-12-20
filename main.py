@@ -1,5 +1,6 @@
 from src.comparaison import comparer_methodes
 from src.exportation import exporter_csv
+from src.visualisation import afficher_graphique
 
 resultats = comparer_methodes()
 
@@ -11,3 +12,5 @@ for methode, (solution, erreur, iterations) in resultats.items():
 
 exporter_csv(resultats)
 print("les résultats on eté exportées dans results/comparaison.csv")
+
+afficher_graphique(resultats)
