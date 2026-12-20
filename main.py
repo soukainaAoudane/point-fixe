@@ -1,23 +1,9 @@
-from src.point_fixe import point_fixe
-from src.aitken import aitken
-from src.steffensen import steffensen
+from src.comparaison import comparer_methodes
+
+resultats = comparer_methodes()
 
 
-solution, erreur, iterations = point_fixe(1)
+print(f"{'Méthode':<15} {'Solution':<22} {'Erreur':<18} {'Itérations'}")
 
-print("Solution approchée :", solution)
-print("Erreur finale :", erreur)
-print("Nombre d'itérations :", iterations)
-
-solution, erreur, iterations = aitken(1)
-
-print("Solution approchée :", solution)
-print("Erreur finale :", erreur)
-print("Nombre d'itérations :", iterations)
-
-solution, erreur, iterations = steffensen(1)
-
-print("Méthode de Steffensen :")
-print("Solution approchée :", solution)
-print("Erreur finale :", erreur)
-print("Nombre d'itérations :", iterations)
+for methode, (solution, erreur, iterations) in resultats.items():
+    print(f"{methode:<15} " f"{solution:<22.15f} " f"{erreur:<18.3e} " f"{iterations}")
