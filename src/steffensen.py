@@ -1,7 +1,4 @@
-from src.fonctions import g
-
-
-def steffensen(x0, epsilon=1e-6, max_iter=100):
+def steffensen(g, x0, epsilon=1e-6, max_iter=100):
     x = x0
 
     for i in range(max_iter):
