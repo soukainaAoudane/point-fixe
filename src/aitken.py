@@ -1,7 +1,4 @@
-from src.fonctions import g
-
-
-def aitken(x0, epsilon=1e-6, max_iter=100):
+def aitken(g, x0, epsilon=1e-6, max_iter=100):
     x = x0
     x1 = g(x)
     x2 = g(x1)
