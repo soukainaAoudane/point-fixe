@@ -43,3 +43,7 @@ def g3_2(x):
     if not -1 <= x <= 1:
         raise ValueError("g3_2 est definie uniquement sur [-1, 1]")
     return math.acos(x)
+
+
+def g3_3(x):
+    return x + 0.5 * f3(x)
