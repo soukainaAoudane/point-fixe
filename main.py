@@ -2,7 +2,8 @@ from src.comparaison import comparer_methodes
 from src.exportation import exporter_csv
 from src.visualisation import afficher_graphique, afficher_convergence
 
-from src.fonctions import f1, g1_1, g1_2, f2, g2_1, g2_2, f3, g3_1, g3_2
+from src.fonctions import (f1,g1_1,g1_2,g1_3,f2,g2_1,g2_2,g2_3,f3,g3_1,g3_2,g3_3,)
+
 
 solutions_reference = {
     "f1_g1_1": 0.5671432904097838,
@@ -11,6 +12,9 @@ solutions_reference = {
     "f2_g2_2": 0.6823278038280193,
     "f3_g3_1": 0.7390851332151607,
     "f3_g3_2": 0.7390851332151607,
+    "f1_g1_3": 0.5671432904097838,
+    "f2_g2_3": 0.6823278038280193,
+    "f3_g3_3": 0.7390851332151607,
 }
 
 
@@ -21,13 +25,15 @@ cas = [
     ("f2_g2_2", f2, g2_2, 0.5),
     ("f3_g3_1", f3, g3_1, 0.5),
     ("f3_g3_2", f3, g3_2, 0.7),
+    ("f1_g1_3", f1, g1_3, 0.5),
+    ("f2_g2_3", f2, g2_3, 0.5),
+    ("f3_g3_3", f3, g3_3, 0.5),
 ]
 
 tous_resultats_csv = {}
 for nom, fonction, g, x0 in cas:
 
     print(f"Etude de {nom}")
-    print("=" * 65)
 
     resultats = comparer_methodes(g, x0=x0, return_history=True)
 
