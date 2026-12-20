@@ -60,3 +60,51 @@ def afficher_convergence(historiques, solution_reference, nom_fonction):
 
     plt.show()
     plt.close()
+
+
+def afficher_bassin_convergence(resultats, nom_fonction):
+    os.makedirs("results/graphs", exist_ok=True)
+
+    methodes = ["Point fixe", "Aitken", "Steffensen"]
+
+    marqueurs = {"Convergence": "o", "Non-convergence": "s", "Echec": "x"}
+
+    plt.figure(figsize=(10, 6))
+
+    for methode in methodes:
+        for statut, marqueur in marqueurs.items():
+
+            valeurs_x0 = []
+            iterations = []
+
+            for resultat in resultats:
+                if resultat["methode"] == methode and resultat["statut"] == statut:
+                    valeurs_x0.append(resultat["x0"])
+
+                    # Pour les échecs, on utilise max_iter
+                    # comme position visuelle.
+                    nombre_iterations = resultat["iterations"]
+
+                    if nombre_iterations is None:
+                        nombre_iterations = 100
+
+                    iterations.append(nombre_iterations)
+
+            if valeurs_x0:
+                points = sorted(zip(valeurs_x0, iterations))
+                x, y = zip(*points)
+
+                plt.scatter(x, y, marker=marqueur, label=f"{methode} - {statut}")
+
+    plt.title(f"Influence de x0 sur la convergence - {nom_fonction}")
+    plt.xlabel("Valeur initiale x0")
+    plt.ylabel("Nombre d'iterations")
+    plt.legend()
+    plt.grid(True, linestyle="--", alpha=0.5)
+
+    plt.tight_layout()
+
+    plt.savefig(f"results/graphs/bassin_convergence_{nom_fonction}.png", dpi=300)
+
+    plt.show()
+    plt.close()
