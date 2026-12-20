@@ -20,9 +20,11 @@ def etudier_bassin(
                         "x0": x0,
                         "methode": methode,
                         "solution": None,
+                        "erreur_iteration": None,
                         "erreur_reelle": None,
                         "iterations": None,
                         "statut": "Echec",
+                        "precision_atteinte": False,
                         "message": resultat["erreur"],
                     }
                 )
@@ -32,19 +34,24 @@ def etudier_bassin(
 
                 erreur_reelle = abs(solution - solution_reference)
 
-                statut = (
-                    "Convergence" if erreur_reelle < tolerance else "Non-convergence"
-                )
+                convergence = erreur < epsilon
+                precision_atteinte = erreur_reelle < tolerance
+
+                statut = "Convergence" if convergence else "Non-convergence"
 
                 resultats.append(
                     {
                         "x0": x0,
                         "methode": methode,
                         "solution": solution,
+                        "erreur_iteration": erreur,
                         "erreur_reelle": erreur_reelle,
                         "iterations": iterations,
                         "statut": statut,
-                        "message": "",
+                        "precision_atteinte": precision_atteinte,
+                        "message": (
+                            "" if convergence else "Critere d'arret non satisfait."
+                        ),
                     }
                 )
 
