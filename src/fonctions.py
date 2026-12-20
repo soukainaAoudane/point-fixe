@@ -31,6 +31,10 @@ def g2_2(x):
     return math.copysign(abs(1 - x) ** (1 / 3), 1 - x)
 
 
+def g2_3(x):
+    return x - 0.5 * f2(x)
+
+
 def f3(x):
     return math.cos(x) - x
 
