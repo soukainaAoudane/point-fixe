@@ -15,6 +15,10 @@ def g1_2(x):
     return -math.log(x)
 
 
+def g1_3(x):
+    return x + 0.5 * f1(x)
+
+
 def f2(x):
     return x**3 + x - 1
 
