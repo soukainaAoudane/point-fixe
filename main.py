@@ -1,16 +1,58 @@
 from src.comparaison import comparer_methodes
 from src.exportation import exporter_csv
-from src.visualisation import afficher_graphique
+from src.visualisation import afficher_graphique, afficher_convergence
 
-resultats = comparer_methodes()
+from src.fonctions import f1, g1_1, g1_2, f2, g2_1, g2_2, f3, g3_1, g3_2
+
+solutions_reference = {
+    "f1_g1_1": 0.5671432904097838,
+    "f1_g1_2": 0.5671432904097838,
+    "f2_g2_1": 0.6823278038280193,
+    "f2_g2_2": 0.6823278038280193,
+    "f3_g3_1": 0.7390851332151607,
+    "f3_g3_2": 0.7390851332151607,
+}
 
 
-print(f"{'Méthode':<15} {'Solution':<22} {'Erreur':<18} {'Itérations'}")
+cas = [
+    ("f1_g1_1", f1, g1_1, 0.5),
+    ("f1_g1_2", f1, g1_2, 0.5),
+    ("f2_g2_1", f2, g2_1, 0.5),
+    ("f2_g2_2", f2, g2_2, 0.5),
+    ("f3_g3_1", f3, g3_1, 0.5),
+    ("f3_g3_2", f3, g3_2, 0.7),
+]
 
-for methode, (solution, erreur, iterations) in resultats.items():
-    print(f"{methode:<15} " f"{solution:<22.15f} " f"{erreur:<18.3e} " f"{iterations}")
+tous_resultats_csv = {}
+for nom, fonction, g, x0 in cas:
 
-exporter_csv(resultats)
-print("les résultats on eté exportées dans results/comparaison.csv")
+    print(f"Etude de {nom}")
+    print("=" * 65)
 
-afficher_graphique(resultats)
+    resultats = comparer_methodes(g, x0=x0, return_history=True)
+
+    print(f"{'Methode':<15} {'Solution':<22} {'Erreur':<18} {'Iterations'}")
+
+    historiques = {}
+
+    for methode, resultat in resultats.items():
+
+        if isinstance(resultat, dict):
+            print(f"{methode:<15} Echec : {resultat['erreur']}")
+            continue
+
+        solution, erreur, iterations, historique = resultat
+
+        print(
+            f"{methode:<15} " f"{solution:<22.15f} " f"{erreur:<18.3e} " f"{iterations}"
+        )
+
+        historiques[methode] = historique
+
+    for methode, resultat in resultats.items():
+        if not isinstance(resultat, dict):
+            tous_resultats_csv[f"{nom} - {methode}"] = resultat[:3]
+
+    if historiques:
+        afficher_convergence(historiques, solutions_reference[nom], nom)
+exporter_csv(tous_resultats_csv)
